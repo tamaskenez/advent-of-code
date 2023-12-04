@@ -1,6 +1,3 @@
-#include <cstdio>
-#include <cstdlib>
-
 using namespace std;
 
 #define DAY(X) void d##X();

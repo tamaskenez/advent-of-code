@@ -2,35 +2,20 @@
 #include <cstdlib>
 
 using namespace std;
+namespace fs = std::filesystem;
 
-#define DAY(X)                 \
-    void d##X##_1();           \
-    void d##X##_2();           \
-    void d##X(int part) {      \
-        switch (part) {        \
-            case 1:            \
-                d##X##_1();    \
-                break;         \
-            case 2:            \
-                d##X##_2();    \
-                break;         \
-            default:           \
-                assert(false); \
-        }                      \
-    }
-DAY(1)
-DAY(2)
-DAY(3)
-DAY(4)
-#undef DAY
+void d1();
+void d2();
+void d3();
+void d4();
 
 int main(int argc, const char* argv[]) {
-    assert(argc == 3);
-    int part = stoi(argv[2]);
+    assert(argc == 2);
+    fs::current_path(INPUT_DIR);
     switch (stoi(argv[1])) {
-#define DAY(X)      \
-    case X:         \
-        d##X(part); \
+#define DAY(X)  \
+    case X:     \
+        d##X(); \
         break;
         DAY(1)
         DAY(2)

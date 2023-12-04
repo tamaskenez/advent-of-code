@@ -1,5 +1,7 @@
 #pragma once
 
+#define BE(X) begin(X), end(X)
+
 using namespace std;
 
 using AI2 = array<int, 2>;
@@ -124,6 +126,12 @@ template<class R>
 auto prod(R&& r) {
     using T = ranges::range_value_t<R>;
     return accumulate(ranges::begin(r), ranges::end(r), T(1), std::multiplies<T>());
+}
+
+template<class R>
+auto sum(R&& r) {
+    using T = ranges::range_value_t<R>;
+    return accumulate(ranges::begin(r), ranges::end(r), T(0), std::plus<T>());
 }
 
 template<class R>
