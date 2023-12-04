@@ -1,0 +1,61 @@
+#include "util.h"
+
+vector<string> ReadFileByLines(string_view fn) {
+    ifstream file(fn);
+    assert(file.good());
+    vector<string> vs;
+    string line;
+    while (getline(file, line)) {
+        vs.push_back(std::string(Trim(line)));
+    }
+    while (!vs.empty() && vs.back().empty()) {
+        vs.pop_back();
+    }
+    return vs;
+}
+
+vector<string_view> Split(string_view x, string_view chars) {
+    return SplitIf(x, [chars](char c) -> bool {
+        return chars.find(c) != string_view::npos;
+    });
+}
+
+// Special Split, with chars = all but digits
+vector<string_view> GetDigitGroups(string_view x) {
+    return SplitIf(x, [](char c) -> bool {
+        return !isdigit(c);
+    });
+}
+
+int FindReadInt(string_view x) {
+    auto dg = GetDigitGroups(x);
+    assert(~dg == 1);
+    int64_t i64;
+    auto fcr = from_chars(dg[0].begin(), dg[0].end(), i64);
+    assert(fcr.ec == errc());
+    return must_int_cast<int>(i64);
+}
+
+string_view Trim(string_view x) {
+    while (!x.empty() && isspace(x.back())) {
+        x.remove_suffix(1);
+    }
+    while (!x.empty() && isspace(x.front())) {
+        x.remove_prefix(1);
+    }
+    return x;
+}
+
+bool any_of(span<const bool> xs) {
+    return ranges::any_of(xs, [](bool b) {
+        return b;
+    });
+}
+
+vector<int> StringsToInts(const vector<string_view>& dg) {
+    vector<int> v;
+    for (auto x : dg) {
+        v.push_back(must_from_chars<int>(x));
+    }
+    return v;
+}
