@@ -14,6 +14,20 @@ vector<string> ReadFileByLines(string_view fn) {
     return vs;
 }
 
+vector<string> ReadFileByLinesNoTrim(string_view fn) {
+    ifstream file(fn);
+    assert(file.good());
+    vector<string> vs;
+    string line;
+    while (getline(file, line)) {
+        vs.push_back(std::string(line));
+    }
+    while (!vs.empty() && vs.back().empty()) {
+        vs.pop_back();
+    }
+    return vs;
+}
+
 vector<string_view> Split(string_view x, string_view chars) {
     return SplitIf(x, [chars](char c) -> bool {
         return chars.find(c) != string_view::npos;
@@ -34,6 +48,12 @@ int FindReadInt(string_view x) {
     auto fcr = from_chars(dg[0].begin(), dg[0].end(), i64);
     assert(fcr.ec == errc());
     return must_int_cast<int>(i64);
+}
+
+int64_t FindReadInt64(string_view x) {
+    auto dg = GetDigitGroups(x);
+    assert(~dg == 1);
+    return must_from_chars<int64_t>(dg[0]);
 }
 
 string_view Trim(string_view x) {
@@ -58,4 +78,28 @@ vector<int> StringsToInts(const vector<string_view>& dg) {
         v.push_back(must_from_chars<int>(x));
     }
     return v;
+}
+
+vector<int64_t> StringsToInt64s(const vector<string_view>& dg) {
+    vector<int64_t> v;
+    for (auto x : dg) {
+        v.push_back(must_from_chars<int64_t>(x));
+    }
+    return v;
+}
+
+string Join(span<string_view> svs) {
+    string r;
+    for (auto sv : svs) {
+        r += sv;
+    }
+    return r;
+}
+
+string Join(span<string> svs) {
+    string r;
+    for (auto sv : svs) {
+        r += sv;
+    }
+    return r;
 }

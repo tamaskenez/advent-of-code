@@ -1,0 +1,7 @@
+No aoc repo.
+Robert Xiao
+hamzahasann
+
+5space:              19-21
+Kroppeb:                      23 https://github.com/Kroppeb/AdventOfCodeSolutions2/tree/master
+Looking for an internship! 22-23 https://github.com/danielhuang/aoc-2023/tree/master

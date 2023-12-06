@@ -1,11 +1,11 @@
 using namespace std;
 
-#define DAY(X) void d##X();
-DAY(1)
-DAY(2)
-DAY(3)
-DAY(4)
-#undef DAY
+void d1();
+void d2();
+void d3();
+void d4();
+void d5();
+void d6();
 
 int main(int argc, const char* argv[]) {
     assert(argc == 2);
@@ -18,6 +18,8 @@ int main(int argc, const char* argv[]) {
         DAY(2)
         DAY(3)
         DAY(4)
+        DAY(5)
+        DAY(6)
 #undef DAY
         default:
             assert(false);
