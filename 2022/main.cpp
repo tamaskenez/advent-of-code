@@ -33,6 +33,8 @@ int main(int argc, const char* argv[]) {
         DAY(8)
         DAY(9)
         DAY(10)
+        DAY(11)
+        DAY(12)
 #undef DAY
         default:
             assert(false);
