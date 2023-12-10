@@ -88,17 +88,29 @@ vector<int64_t> StringsToInt64s(const vector<string_view>& dg) {
     return v;
 }
 
-string Join(span<string_view> svs) {
+string Join(span<string_view> svs, string_view x) {
     string r;
+    bool first = true;
     for (auto sv : svs) {
+        if (!first) {
+            r += x;
+        } else {
+            first = false;
+        }
         r += sv;
     }
     return r;
 }
 
-string Join(span<string> svs) {
+string Join(span<string> svs, string_view x) {
     string r;
+    bool first = true;
     for (auto sv : svs) {
+        if (!first) {
+            r += x;
+        } else {
+            first = false;
+        }
         r += sv;
     }
     return r;

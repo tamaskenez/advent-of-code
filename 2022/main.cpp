@@ -14,6 +14,8 @@ void d7();
 void d8();
 void d9();
 void d10();
+void d11();
+void d12();
 
 int main(int argc, const char* argv[]) {
     assert(argc == 2);

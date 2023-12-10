@@ -222,5 +222,5 @@ vector<vector<string_view>> SplitIf(span<S> vs, Pred predOnLine) {
     return result;
 }
 
-string Join(span<string_view> svs);
-string Join(span<string> svs);
+string Join(span<string_view> svs, string_view x = {});
+string Join(span<string> svs, string_view x = {});
