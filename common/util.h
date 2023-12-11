@@ -234,3 +234,33 @@ T manhattan(const array<T, N>& x, const array<T, N>& y) {
     }
     return sum;
 }
+
+template<class T>
+bool is_between_cc(const T& v, const T& lo, const T& hi) {
+    return lo <= v && v <= hi;
+}
+
+template<class T>
+bool is_between_co(const T& v, const T& lo, const T& hi) {
+    return lo <= v && v < hi;
+}
+
+template<class T, size_t N>
+bool is_between_cc(const array<T, N>& v, const array<T, N>& lo, const array<T, N>& hi) {
+    for (size_t i = 0; i < N; ++i) {
+        if (!is_between_cc(v[i], lo[i], hi[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
+template<class T, size_t N>
+bool is_between_co(const array<T, N>& v, const array<T, N>& lo, const array<T, N>& hi) {
+    for (size_t i = 0; i < N; ++i) {
+        if (!is_between_co(v[i], lo[i], hi[i])) {
+            return false;
+        }
+    }
+    return true;
+}
