@@ -8,6 +8,7 @@ using namespace std;
 using AI2 = array<int, 2>;
 using AI3 = array<int, 3>;
 using AB3 = array<bool, 3>;
+using AJ2 = array<int64_t, 2>;
 
 vector<string> ReadFileByLines(string_view fn);
 vector<string> ReadFileByLinesNoTrim(string_view fn);
@@ -224,3 +225,12 @@ vector<vector<string_view>> SplitIf(span<S> vs, Pred predOnLine) {
 
 string Join(span<string_view> svs, string_view x = {});
 string Join(span<string> svs, string_view x = {});
+
+template<class T, size_t N>
+T manhattan(const array<T, N>& x, const array<T, N>& y) {
+    T sum = 0;
+    for (size_t i = 0; i < N; ++i) {
+        sum += abs(x[i] - y[i]);
+    }
+    return sum;
+}

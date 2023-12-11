@@ -1,16 +1,5 @@
 #include "util.h"
 
-using AJ2 = array<int64_t, 2>;
-
-int manhattan(AI2 x, AI2 y) {
-    auto d = x - y;
-    return abs(d[0]) + abs(d[1]);
-}
-int64_t manhattan(AJ2 x, AJ2 y) {
-    auto d = x - y;
-    return std::abs(d[0]) + std::abs(d[1]);
-}
-
 void d11_2();
 
 void d11() {
