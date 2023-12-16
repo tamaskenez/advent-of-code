@@ -115,3 +115,39 @@ string Join(span<string> svs, string_view x) {
     }
     return r;
 }
+
+AI2 RotateCCWAroundCenter(AI2 p, int S) {
+    return AI2{S - 1 - p[1], p[0]};
+}
+
+AI2 RotateCWAroundCenter(AI2 p, int S) {
+    return AI2{p[1], S - 1 - p[0]};
+}
+
+vector<string> RotateCCWAroundCenter(vector<string> m) {
+    const auto R = ~m;
+    MYU const auto C = ~m;
+    assert(R == C);
+    vector<string> n(R, string(R, ' '));
+    for (int r = 0; r < int(R); ++r) {
+        for (int c = 0; c < int(R); ++c) {
+            auto u = RotateCCWAroundCenter(AI2{r, c}, int(R));
+            n[u[0]][u[1]] = m[r][c];
+        }
+    }
+    return m;
+}
+
+vector<string> RotateCWAroundCenter(vector<string> m) {
+    const auto R = ~m;
+    MYU const auto C = ~m;
+    assert(R == C);
+    vector<string> n(R, string(R, ' '));
+    for (int r = 0; r < int(R); ++r) {
+        for (int c = 0; c < int(R); ++c) {
+            auto u = RotateCWAroundCenter(AI2{r, c}, int(R));
+            n[u[0]][u[1]] = m[r][c];
+        }
+    }
+    return m;
+}

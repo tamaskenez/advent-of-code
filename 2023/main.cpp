@@ -14,6 +14,8 @@ void d11();
 void d12();
 void d13();
 void d14();
+void d15();
+void d16();
 
 int main(int argc, const char* argv[]) {
     assert(argc == 2);
@@ -36,6 +38,8 @@ int main(int argc, const char* argv[]) {
         DAY(12)
         DAY(13)
         DAY(14)
+        DAY(15)
+        DAY(16)
 #undef DAY
         default:
             assert(false);

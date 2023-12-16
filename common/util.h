@@ -264,3 +264,11 @@ bool is_between_co(const array<T, N>& v, const array<T, N>& lo, const array<T, N
     }
     return true;
 }
+
+// Imagine characters in an SxS grid square, indexed either as a matrix (r->down,c->right) or
+// normal 2D math orientation (x->right, y->up) with integer coordinates [0..S-1]
+AI2 RotateCCWAroundCenter(AI2 p, int S);
+AI2 RotateCWAroundCenter(AI2 p, int S);
+
+vector<string> RotateCCWAroundCenter(vector<string> m);
+vector<string> RotateCWAroundCenter(vector<string> m);
