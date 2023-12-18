@@ -34,7 +34,7 @@ void d3() {
             }
             for (auto d : k_ai2_8_neighbors) {
                 auto uv = rc + d;
-                if (!IsWithin(uv, AI2{0, 0}, RC)) {
+                if (!IsWithinCO(uv, AI2{0, 0}, RC)) {
                     continue;
                 }
                 if (!isdigit(lines[uv[0]][uv[1]])) {

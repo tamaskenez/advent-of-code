@@ -2,7 +2,6 @@
 
 namespace {
 string_view filename = "16.txt";
-}
 
 constexpr char UP = 1;
 constexpr char RIGHT = 2;
@@ -127,6 +126,8 @@ int d16answer(const vector<string>& lines, AI2 startpos, char startdir) {
     }
     return int(~pos);
 }
+
+}  // namespace
 
 void d16() {
     auto lines = ReadFileByLines(filename);

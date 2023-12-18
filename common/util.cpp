@@ -45,7 +45,7 @@ int FindReadInt(string_view x) {
     auto dg = GetDigitGroups(x);
     assert(~dg == 1);
     int64_t i64;
-    auto fcr = from_chars(dg[0].begin(), dg[0].end(), i64);
+    MYU auto fcr = from_chars(dg[0].begin(), dg[0].end(), i64);
     assert(fcr.ec == errc());
     return must_int_cast<int>(i64);
 }

@@ -23,6 +23,7 @@ bool DoesConnectTo(char c, NESW nesw) {
             return false;
         default:
             assert(false);
+            return false;
     }
 }
 
@@ -61,6 +62,7 @@ char GetChar(string_view sv) {
         return 'F';
     } else {
         assert(false);
+        return 0;
     }
 }
 

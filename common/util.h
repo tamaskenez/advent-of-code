@@ -127,6 +127,15 @@ array<T, N> operator+(const array<T, N>& x, const array<T, N>& y) {
 }
 
 template<class T, size_t N>
+array<T, N> operator*(const array<T, N>& x, T y) {
+    array<T, N> r;
+    for (size_t i = 0; i < N; ++i) {
+        r[i] = x[i] * y;
+    }
+    return r;
+}
+
+template<class T, size_t N>
 array<T, N> operator-(const array<T, N>& x, const array<T, N>& y) {
     return elementwise(x, y, std::minus<T>());
 }
@@ -153,16 +162,27 @@ auto sum(R&& r) {
 template<class R>
 R must_from_chars(string_view x) {
     R result;
-    auto e = from_chars(x.begin(), x.end(), result);
+    MYU auto e = from_chars(x.begin(), x.end(), result);
     assert(e.ec == errc());
     return result;
 }
 
 template<class T, size_t N>
-bool IsWithin(const array<T, N>& x, const array<T, N>& lo, const array<T, N>& hi) {
+bool IsWithinCC(const array<T, N>& x, const array<T, N>& lo, const array<T, N>& hi) {
     for (size_t i = 0; i < N; ++i) {
         assert(lo[i] <= hi[i]);
         if (x[i] < lo[i] || hi[i] < x[i]) {
+            return false;
+        }
+    }
+    return true;
+}
+
+template<class T, size_t N>
+bool IsWithinCO(const array<T, N>& x, const array<T, N>& lo, const array<T, N>& hi) {
+    for (size_t i = 0; i < N; ++i) {
+        assert(lo[i] <= hi[i]);
+        if (x[i] < lo[i] || hi[i] <= x[i]) {
             return false;
         }
     }

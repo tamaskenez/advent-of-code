@@ -16,8 +16,11 @@ void d13();
 void d14();
 void d15();
 void d16();
+void d17();
+void d18();
 
 int main(int argc, const char* argv[]) {
+    (void)argc;
     assert(argc == 2);
     switch (stoi(argv[1])) {
 #define DAY(X)  \
@@ -40,6 +43,8 @@ int main(int argc, const char* argv[]) {
         DAY(14)
         DAY(15)
         DAY(16)
+        DAY(17)
+        DAY(18)
 #undef DAY
         default:
             assert(false);
