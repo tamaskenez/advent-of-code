@@ -18,6 +18,10 @@ void d15();
 void d16();
 void d17();
 void d18();
+void d19();
+void d20();
+void d21();
+void d22();
 
 int main(int argc, const char* argv[]) {
     (void)argc;
@@ -45,6 +49,10 @@ int main(int argc, const char* argv[]) {
         DAY(16)
         DAY(17)
         DAY(18)
+        DAY(19)
+        DAY(20)
+        DAY(21)
+        DAY(22)
 #undef DAY
         default:
             assert(false);
