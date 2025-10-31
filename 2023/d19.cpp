@@ -28,7 +28,7 @@ int64_t HowManyAccepted(const map<string, vector<Rule>>& workflows,
         return 0;
     }
     if (nextwf == "A") {
-        return t[0].length()*t[1].length()*t[2].length()*t[3].length();
+        return t[0].length() * t[1].length() * t[2].length() * t[3].length();
     }
     auto& wf = workflows.at(nextwf);
     auto& r = wf[nextrule];
@@ -158,6 +158,8 @@ void d19() {
                             b = t[idx] > r.cond->num;
                             break;
                         default:
+                            b = false;
+                            throw std::runtime_error("");
                             assert(false);
                     }
                     if (b) {
@@ -190,6 +192,6 @@ void d19() {
     printf("p2 %lld\n", HowManyAccepted(workflows, thing2, "in", 0));
 }
 // 38
-//1:19
+// 1:19
 
 // 488 too low

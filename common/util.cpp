@@ -1,7 +1,10 @@
 #include "util.h"
 
+#include <fstream>
+#include <string_view>
+
 vector<string> ReadFileByLines(string_view fn) {
-    ifstream file(fn);
+    ifstream file((string(fn)));
     assert(file.good());
     vector<string> vs;
     string line;
@@ -15,7 +18,7 @@ vector<string> ReadFileByLines(string_view fn) {
 }
 
 vector<string> ReadFileByLinesNoTrim(string_view fn) {
-    ifstream file(fn);
+    ifstream file((string(fn)));
     assert(file.good());
     vector<string> vs;
     string line;

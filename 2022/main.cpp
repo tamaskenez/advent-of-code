@@ -21,7 +21,7 @@ void d14();
 void d15();
 void d16();
 
-int main(int argc, const char* argv[]) {
+int main([[maybe_unused]] int argc, const char* argv[]) {
     assert(argc == 2);
     fs::current_path(INPUT_DIR);
     switch (stoi(argv[1])) {

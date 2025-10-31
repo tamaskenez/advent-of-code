@@ -30,6 +30,7 @@ VertDir getVertDir(const vector<AJ2>& points, int64_t idx) {
             return *jk;
         } else {
             assert(false);
+            throw std::runtime_error("");
         }
     }
 }
@@ -75,7 +76,7 @@ void d18(int q) {
             } else {
                 assert(~abc[2] == 9);
                 auto h = abc[2].substr(2, 5);
-                auto ec = from_chars(BE(h), n, 16).ec;
+                MYU auto ec = from_chars(BE(h), n, 16).ec;
                 assert(ec == errc());
                 switch (abc[2][7]) {
                     case '3':
@@ -92,6 +93,7 @@ void d18(int q) {
                         break;
                     default:
                         assert(false);
+                        throw std::runtime_error("");
                 }
             }
             if (pass == 1) {
@@ -133,7 +135,7 @@ void d18(int q) {
             if (abs(idxdist) == 1) {
                 continue;
             }
-            auto dist = rr[i].first - rr[i - 1].first;
+            MYU auto dist = rr[i].first - rr[i - 1].first;
             assert(dist > 1);
             auto thisDir = getVertDir(points, rr[i - 1].second);
             if (thisDir == firstDir) {

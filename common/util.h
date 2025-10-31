@@ -1,11 +1,17 @@
 #pragma once
 
-#define BE(X) begin(X), end(X)
-#define MYU   [[maybe_unused]]
+#include <exception>
 
+#define BE(X)  begin(X), end(X)
+#define MYU    [[maybe_unused]]
+#define UNUSED [[maybe_unused]]
+inline void __inline_void_function_with_empty_body__() {}
+#define NOP  __inline_void_function_with_empty_body__()
+#define MOVE std::move
 using namespace std;
 
 using AI2 = array<int, 2>;
+using AS2 = array<string, 2>;
 using AI3 = array<int, 3>;
 using AB3 = array<bool, 3>;
 using AJ2 = array<int64_t, 2>;
@@ -292,3 +298,9 @@ AI2 RotateCWAroundCenter(AI2 p, int S);
 
 vector<string> RotateCCWAroundCenter(vector<string> m);
 vector<string> RotateCWAroundCenter(vector<string> m);
+
+inline void CHECK(bool b){
+    if(!b){
+        std::terminate();
+    }
+}
