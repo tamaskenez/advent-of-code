@@ -1,9 +1,18 @@
 cmake_minimum_required(VERSION 3.15)
 project(aoc)
 
-set(ONLY_THIS_YEAR 2021)
-
 set(WARNINGS_AS_ERRORS 1)
+
+# 2022 and later (C++23, warnings from cpp_warnings.cmake).
+# Added before the global flags below so those don't apply to them.
+include(cpp_warnings.cmake)
+set(AOC_COMMON_DIR ${CMAKE_CURRENT_SOURCE_DIR}/common)
+set(AOC_COMMON_SOURCES ${AOC_COMMON_DIR}/util.cpp ${AOC_COMMON_DIR}/util.h ${AOC_COMMON_DIR}/pch.h)
+add_subdirectory(2022)
+add_subdirectory(2023)
+
+# 2015-2021 and codejam2022 (C++17).
+set(ONLY_THIS_YEAR 2021)
 
 if (MSVC)
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} /W4")
