@@ -1,5 +1,7 @@
 #pragma once
 
+#include "pch.h"
+
 #include <exception>
 
 #define BE(X)  begin(X), end(X)
@@ -9,6 +11,7 @@ inline void __inline_void_function_with_empty_body__() {}
 #define NOP  __inline_void_function_with_empty_body__()
 #define MOVE std::move
 using namespace std;
+namespace ra = std::ranges;
 
 using AI2 = array<int, 2>;
 using AS2 = array<string, 2>;
@@ -299,8 +302,8 @@ AI2 RotateCWAroundCenter(AI2 p, int S);
 vector<string> RotateCCWAroundCenter(vector<string> m);
 vector<string> RotateCWAroundCenter(vector<string> m);
 
-inline void CHECK(bool b){
-    if(!b){
+inline void CHECK(bool b) {
+    if (!b) {
         std::terminate();
     }
 }
