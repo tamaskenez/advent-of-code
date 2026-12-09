@@ -2,8 +2,6 @@
 
 #include "pch.h"
 
-#include <exception>
-
 #define BE(X)  begin(X), end(X)
 #define MYU    [[maybe_unused]]
 #define UNUSED [[maybe_unused]]
@@ -133,6 +131,24 @@ auto elementwise(X&& x, Y&& y, Op&& op) {
 template<class T, size_t N>
 array<T, N> operator+(const array<T, N>& x, const array<T, N>& y) {
     return elementwise(x, y, std::plus<T>());
+}
+
+template<class T, size_t N>
+array<T, N> operator/(const array<T, N>& x, T y) {
+    array<T,N>z;
+    for (size_t i = 0; i < N; ++i) {
+        z[i] = x[i] / y;
+    }
+    return z;
+}
+
+template<class T, size_t N>
+array<T, N> operator*(T x, const array<T, N>& y) {
+    array<T,N>z;
+    for (size_t i = 0; i < N; ++i) {
+        z[i] = x * y[i];
+    }
+    return z;
 }
 
 template<class T, size_t N>
@@ -307,3 +323,8 @@ inline void CHECK(bool b) {
         std::terminate();
     }
 }
+
+template<class... Ts>
+struct overloaded : Ts... { using Ts::operator()...; };
+template<class... Ts>
+overloaded(Ts...) -> overloaded<Ts...>;
