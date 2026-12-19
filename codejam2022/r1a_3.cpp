@@ -1172,14 +1172,14 @@ int get_min_steps2_without_cache(const vector<VI>& exercises)
     int E = ~exercises;
     int W = ~(exercises[0]);
     FOR (j, 0, < W) {
-        for(int b = 0; b < E-1; ++b) {
-            if(exercises[b][j]==0) {
+        for (int b = 0; b < E - 1; ++b) {
+            if (exercises[b][j] == 0) {
                 continue;
             }
             int e = b + 1;
             for (; e < E && exercises[e][j] > 0; ++e) {
             }
-            assert(b!=0||e!=E);
+            assert(b != 0 || e != E);
             vector<VI> previous_exercises(exercises.begin(), exercises.begin() + b);
             vector<VI> new_exercises(exercises.begin() + b, exercises.begin() + e);
             vector<VI> subsequent_exercises(exercises.begin() + e, exercises.end());
@@ -1189,7 +1189,7 @@ int get_min_steps2_without_cache(const vector<VI>& exercises)
             if (!best_steps || steps_here < *best_steps) {
                 best_steps = steps_here;
             }
-            b = e-1; // Continues with b = e after increment.
+            b = e - 1;  // Continues with b = e after increment.
         }
     }
     return best_steps.value();

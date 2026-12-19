@@ -1118,7 +1118,7 @@ optional<VI64> select_subset(VI64 as, const VI64& bs)
         if (d > 1e9) {
             break;
         }
-        assert(cs.count(d)>0);
+        assert(cs.count(d) > 0);
         cs.erase(d);
         d *= 2;
     }
@@ -1174,7 +1174,7 @@ int main()
             int64_t S = sum_as;
             while ((int)set_bs.size() != N) {
                 auto z = uniform_int_distribution<int64_t>(1, 1e9)(dre);
-                if (set_as.count(z)==0 && set_bs.count(z)==0) {
+                if (set_as.count(z) == 0 && set_bs.count(z) == 0) {
                     auto new_S = S + z;
                     if (~S == N - 1) {
                         if (!is_even(new_S)) {

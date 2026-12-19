@@ -117,7 +117,8 @@ struct State
           steps_so_far(steps_so_far),
           hash_string(calc_hash_string(data_loc, used_grid)),
           lower_bound_to_go(calc_lower_bound_to_go(data_loc, empty_loc, used_grid, size_grid))
-    {}
+    {
+    }
     int full_lower_bound() const { return steps_so_far + lower_bound_to_go; }
 };
 

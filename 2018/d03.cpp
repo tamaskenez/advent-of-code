@@ -8,7 +8,7 @@ int main()
     map<AI2, int> m;
     for (auto& l : lines) {
         auto xs = split(l, "# @,:\tx");
-        //#1304 @ 775,937: 15x17
+        // #1304 @ 775,937: 15x17
         assert(~xs == 5);
         auto id = xs[0];
         auto lt = AI2{stoi(xs[1]), stoi(xs[2])};
@@ -29,7 +29,7 @@ int main()
 
     for (auto& l : lines) {
         auto xs = split(l, "# @,:\tx");
-        //#1304 @ 775,937: 15x17
+        // #1304 @ 775,937: 15x17
         assert(~xs == 5);
         auto id = xs[0];
         auto lt = AI2{stoi(xs[1]), stoi(xs[2])};

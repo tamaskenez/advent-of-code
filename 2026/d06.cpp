@@ -95,7 +95,7 @@ void p1()
         }
     }
     auto [r1, c1] = rcs[1];
-    for (auto [k,v]:rcs) {
+    for (auto [k, v] : rcs) {
         const auto a = v[0] - r1;
         const auto b = v[1] - c1;
         println("{}: {} {}", k, b + id1_r, -a + id1_c);

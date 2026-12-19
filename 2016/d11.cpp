@@ -1,6 +1,6 @@
 #include "common.h"
 
-//#define TEST
+// #define TEST
 #define PART2
 #ifdef TEST
 enum Elements
@@ -252,9 +252,9 @@ int main()
                             }
                         }
                     }  // if gs ix1
-                }      // ix1
-            }          // for floors
-        }              // for fronts
+                }  // ix1
+            }  // for floors
+        }  // for fronts
         next_front.swap(front);
         next_front.clear();
         assert(!front.empty());

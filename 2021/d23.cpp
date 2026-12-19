@@ -251,7 +251,7 @@ vector<GS> generate_next_steps(const GS& gs)
                             // own room AA -> no next step
                             continue;
                         }  // else own room AX -> go up
-                    }      // else different room -> go up
+                    }  // else different room -> go up
 
                     assert(bor[2][from[COL]] != EMPTY);
                     // Must go up first

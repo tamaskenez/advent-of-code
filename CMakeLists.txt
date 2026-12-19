@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.15)
 project(aoc)
 
 set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED YES)
 
 set(WARNINGS_AS_ERRORS 1)
 
@@ -12,12 +13,6 @@ set(ONLY_THIS_YEAR 2026)
 include(cpp_warnings.cmake)
 set(AOC_COMMON_DIR ${CMAKE_CURRENT_SOURCE_DIR}/common)
 set(AOC_COMMON_SOURCES ${AOC_COMMON_DIR}/util.cpp ${AOC_COMMON_DIR}/util.h ${AOC_COMMON_DIR}/pch.h)
-
-foreach(year 2022 2023 2026)
-    if(NOT ONLY_THIS_YEAR OR (ONLY_THIS_YEAR STREQUAL year))
-        add_subdirectory(${year})
-    endif()
-endforeach()
 
 # 2015-2021 and codejam2022 (C++17).
 if (MSVC)
@@ -36,6 +31,12 @@ else()
 endif()
 
 include_directories(${CMAKE_SOURCE_DIR})
+
+foreach(year 2022 2023 2026)
+    if(NOT ONLY_THIS_YEAR OR (ONLY_THIS_YEAR STREQUAL year))
+        add_subdirectory(${year})
+    endif()
+endforeach()
 
 foreach(year 2015 2016 2017 2018 2019 2020 2021)
   if(NOT ONLY_THIS_YEAR OR (ONLY_THIS_YEAR STREQUAL year))

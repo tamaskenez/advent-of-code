@@ -7,7 +7,7 @@ size_t solve(const string& barcode)
         size_t isix = 0;
         bool good = true;
         for (size_t i = 0; i < barcode.size(); ++i, isix = (isix + 1) % l) {
-            if (is[isix] == barcode[i] || barcode[i]=='?') {
+            if (is[isix] == barcode[i] || barcode[i] == '?') {
                 continue;
             }
             if (is[isix] == '?') {
@@ -41,7 +41,7 @@ void p2()
     size_t count = 0;
     string barcode;
     for (auto w : ws) {
-        barcode+=w;
+        barcode += w;
     }
     println("{}", solve(barcode));
 }

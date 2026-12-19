@@ -214,7 +214,7 @@ void P1(VSCS scs)
                 break;
             }
         }  // for unaligned
-    }      // while not empty
+    }  // while not empty
 
     set<AI3> ps;
     vector<AI3> origins;

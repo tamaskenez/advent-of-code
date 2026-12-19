@@ -342,8 +342,8 @@ void p1()
 #endif
 
     auto xgix = wsp.v2g.at("X");
-    auto&xg=wsp.groups.at(xgix);
-    auto xv=wsp.val("X");
+    auto& xg = wsp.groups.at(xgix);
+    auto xv = wsp.val("X");
     println("X group {}, size {}, val {},{}", xgix, xg.vars.size(), xv[0], xv[1]);
     NOP;
 }

@@ -145,7 +145,8 @@ public:
                                D d2,
                                Function& f)
         : f_(f), first1_(first1), last1_(last1), d1_(d1), first2_(first2), last2_(last2), d2_(d2)
-    {}
+    {
+    }
 
     bool operator()()
     {
@@ -406,7 +407,8 @@ UInt gcd(UInt x, UInt y)
 template <class Int>
 inline typename std::enable_if<std::is_unsigned<Int>::value, void>::type check_non_negative(Int,
                                                                                             Int)
-{}
+{
+}
 
 template <class Int>
 typename std::enable_if<!std::is_unsigned<Int>::value, void>::type check_non_negative(Int d1,
@@ -600,7 +602,8 @@ class rev1
 public:
     rev1(Function f, BidirIter first, BidirIter last, D d)
         : f_(f), first1_(first), last1_(last), d1_(d)
-    {}
+    {
+    }
 
     bool operator()() { return permute(first1_, last1_, d1_, f_); }
 };
@@ -629,7 +632,8 @@ public:
          BidirIter last2,
          D d2)
         : f_(f), first1_(first1), last1_(last1), d1_(d1), first2_(first2), last2_(last2), d2_(d2)
-    {}
+    {
+    }
 
     bool operator()()
     {
@@ -678,7 +682,8 @@ public:
           first3_(first3),
           last3_(last3),
           d3_(d3)
-    {}
+    {
+    }
 
     bool operator()()
     {

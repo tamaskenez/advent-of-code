@@ -135,7 +135,7 @@ array<T, N> operator+(const array<T, N>& x, const array<T, N>& y) {
 
 template<class T, size_t N>
 array<T, N> operator/(const array<T, N>& x, T y) {
-    array<T,N>z;
+    array<T, N> z;
     for (size_t i = 0; i < N; ++i) {
         z[i] = x[i] / y;
     }
@@ -144,7 +144,7 @@ array<T, N> operator/(const array<T, N>& x, T y) {
 
 template<class T, size_t N>
 array<T, N> operator*(T x, const array<T, N>& y) {
-    array<T,N>z;
+    array<T, N> z;
     for (size_t i = 0; i < N; ++i) {
         z[i] = x * y[i];
     }
@@ -325,6 +325,34 @@ inline void CHECK(bool b) {
 }
 
 template<class... Ts>
-struct overloaded : Ts... { using Ts::operator()...; };
+struct overloaded : Ts... {
+    using Ts::operator()...;
+};
 template<class... Ts>
 overloaded(Ts...) -> overloaded<Ts...>;
+
+template<class T>
+std::size_t hash_value(const T& v) {
+    return std::hash<std::decay_t<T>>{}(v);
+}
+
+template<class T>
+void hash_combine(std::size_t& seed, const T& v) {
+    seed ^= hash_value(v) + 0x9e3779b9 + (seed << 6) + (seed >> 2);
+}
+
+template<class It>
+std::size_t hash_range(It first, It last) {
+    std::size_t seed = 0;
+    for (; first != last; ++first) {
+        hash_combine(seed, *first);
+    }
+    return seed;
+}
+
+template<class It>
+void hash_range(std::size_t& seed, It first, It last) {
+    for (; first != last; ++first) {
+        hash_combine(seed, *first);
+    }
+}

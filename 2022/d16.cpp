@@ -55,21 +55,19 @@ struct AStarPoint {
     AS2 starts;
     array<optional<Task>, 2> tasks;
     std::set<string> closed_valves;
-    int realizedGainUntilEnd=0;
-    int maxTotalGainUntilEnd(const Valves&valves)const{
-        int r =realizedGainUntilEnd;
-        for(auto cv:closed_valves){
+    int realizedGainUntilEnd = 0;
+    int maxTotalGainUntilEnd(const Valves& valves) const {
+        int r = realizedGainUntilEnd;
+        for (auto cv : closed_valves) {
             r += valves.at(cv).rate * minutes_left;
         }
         return r;
     }
-    void switch_actors(){
-        std::swap(starts[0],starts[1]);
+    void switch_actors() {
+        std::swap(starts[0], starts[1]);
         std::swap(tasks[0], tasks[1]);
-        
     }
 };
-
 
 void d16_2B() {
     auto lines = ReadFileByLines(filename);
@@ -95,36 +93,34 @@ void d16_2B() {
         valves[string(source)] = MOVE(lt);
     }
 
-    std::multimap<int,AStarPoint> MS;
+    std::multimap<int, AStarPoint> MS;
     constexpr int total_minutes = 26;
 
-
-    
-    auto p0 = AStarPoint {
+    auto p0 = AStarPoint{
         .minutes_left = total_minutes,
-        .starts = AS2{"AA","AA"},
+        .starts = AS2{"AA", "AA"},
         .closed_valves = closed_valves,
     };
-    
+
     MS.emplace(p0.maxTotalGainUntilEnd(valves), p0);
 
     vector<AStarPoint> front;
-    while(!MS.empty()){
+    while (!MS.empty()) {
         int front_key = std::prev(MS.end())->first;
         auto er = MS.equal_range(front_key);
         front.clear();
-        for(auto it = er.first; it != er.second; ++it){
+        for (auto it = er.first; it != er.second; ++it) {
             front.emplace_back(MOVE(it->second));
         }
         MS.erase(er.first, er.second);
-        for(auto fi:front){
-            assert(!(tasks[0]&&tasks[1])); // both can't have task
-            if(fi.tasks[0]&&!fi.tasks[0]){
+        for (auto fi : front) {
+            assert(!(tasks[0] && tasks[1]));  // both can't have task
+            if (fi.tasks[0] && !fi.tasks[0]) {
                 fi.switch_actors();
             }
-            //Always [0] is empty.
+            // Always [0] is empty.
             bool found_task_for_empty_actor = false;
-            for(auto&cv:fi.closed_valves){
+            for (auto& cv : fi.closed_valves) {
                 if (fi.tasks[1] && fi.tasks[1]->dest == cv) {
                     continue;
                 }
@@ -134,15 +130,13 @@ void d16_2B() {
                 }
                 found_task_for_empty_actor = true;
                 int this_actor_opens_in = distance + 1;
-                if(!fi.tasks[1]) {
-                    for(auto&cw:fi.closed_valves){
-                    }
+                if (!fi.tasks[1]) {
+                    for (auto& cw : fi.closed_valves) {}
                 }
             }
         }
     }
 }
-
 
 using BestsAtMinutesSpent = std::map<K1, WTBResult>;
 using BestsAtMinutesSpent2 = std::map<K2, WTBResult>;

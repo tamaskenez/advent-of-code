@@ -30,16 +30,16 @@ int main()
                 continue;
             }
             for (size_t c0 = 0; c0 <= c; ++c0) {
-                for (size_t c1 = c+1; c1 < W; ++c1) {
+                for (size_t c1 = c + 1; c1 < W; ++c1) {
                     const auto d = c1 - c0;
                     const auto rot = c - c0;
-                    if (r+d>=H) {
+                    if (r + d >= H) {
                         continue;
                     }
-                    if (map[r+rot][c1] == '#' && map[r + d - rot][c0] == '#' &&
+                    if (map[r + rot][c1] == '#' && map[r + d - rot][c0] == '#' &&
                         map[r + d][c1 - rot] == '#') {
                         ++count;
-                        }
+                    }
                 }
             }
         }
